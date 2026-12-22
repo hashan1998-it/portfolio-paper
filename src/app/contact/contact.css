@@ -1,0 +1,33 @@
+.folio form {
+  max-width: 40rem;
+}
+.folio fieldset {
+  min-width: 0;
+}
+.folio label {
+  display: block;
+  margin-top: 1.25rem;
+}
+.folio :is(input, select, textarea) {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--secondary);
+  background: var(--canvas);
+  color: var(--ink);
+  margin-top: 0.3rem;
+}
+.challenge {
+  margin-top: 1.25rem;
+}
+.folio form [role='alert'],
+.folio form fieldset span {
+  color: var(--error);
+}
+.folio button {
+  padding: 0.8rem 1.5rem;
+  background: var(--ink);
+  color: var(--canvas);
+  border-radius: 2rem;
+  margin: 1.5rem 0;
+  cursor: pointer;
+}

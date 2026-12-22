@@ -1,0 +1,7 @@
+nodeLinker: hoisted
+allowBuilds:
+  esbuild: false
+  workerd: false
+overrides:
+  ws: 8.23.0
+  terser: 5.51.3

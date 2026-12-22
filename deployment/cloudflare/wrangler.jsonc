@@ -1,0 +1,13 @@
+{
+  "name": "hashan-portfolio",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "durable_objects": {
+    "bindings": [{ "name": "CONTACT_WINDOW", "class_name": "ContactWindow" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContactWindow"] }],
+}

@@ -1,0 +1,24 @@
+:root {
+  --step: 4px;
+  --gutter: max(1rem, 5vw);
+  --measure: 68ch;
+  --sans: Arial, Helvetica, system-ui, sans-serif;
+  --mono: Consolas, monospace;
+  --heading: clamp(2.5rem, 7vw, 6.75rem);
+  --ease-paper: cubic-bezier(0.2, 0.75, 0.18, 1);
+  --name-time: 800ms;
+  --stagger: 90ms;
+  --section-time: 650ms;
+  --hover-time: 250ms;
+  --preview-time: 450ms;
+  --theme-time: 300ms;
+}
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-secondary: var(--secondary);
+  --color-error: var(--error);
+  --color-rule: var(--rule);
+}

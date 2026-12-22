@@ -1,0 +1,18 @@
+.endnote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 3rem;
+  border-top: 1px solid var(--rule);
+}
+.endnote p + p {
+  font: 0.85rem/1.8 var(--mono);
+  color: var(--secondary);
+}
+.letter .actions {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  letter-spacing: normal;
+}

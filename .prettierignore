@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+coverage/
+docs/
+**/*.md
+**/*.mdx
+next-env.d.ts
+pnpm-lock.yaml
+
+deployment/cloudflare/adapter-lock.yaml

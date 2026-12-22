@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#f4eee5, #1b1a18);
+  --surface: light-dark(#e8dfd2, #282622);
+  --ink: light-dark(#211e1b, #f6eee2);
+  --secondary: light-dark(#554e46, #ccc0af);
+  --accent: light-dark(#a43a16, #ffac80);
+  --rule: light-dark(#c3b9ab, #605b53);
+  --error: light-dark(#982528, #ffb4ae);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Render the saved icons even while React is loading. */
+.theme-picker > button [data-icon]:not([data-icon='auto']),
+:root:is([data-theme='dark'], [data-theme='light'])
+  .theme-picker
+  > button
+  [data-icon='auto'],
+:root:not([data-motion='off']) .motion-off {
+  display: none;
+}
+:root[data-theme='dark'] .theme-picker > button [data-icon='dark'],
+:root[data-theme='light'] .theme-picker > button [data-icon='light'] {
+  display: block;
+}

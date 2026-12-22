@@ -1,0 +1,70 @@
+# Normalize detected text files to LF
+* text=auto eol=lf
+
+# Repository configuration
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.editorconfig text eol=lf
+
+# Documentation and content
+*.md text eol=lf
+*.mdx text eol=lf
+*.txt text eol=lf
+
+# Application source
+*.js text eol=lf
+*.jsx text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mts text eol=lf
+*.cts text eol=lf
+
+# Styles and markup
+*.css text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+
+# Structured configuration
+*.json text eol=lf
+*.jsonc text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+*.ps1 text eol=lf
+
+# Windows command scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Raster images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+
+# Fonts
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+
+# Documents and archives
+*.pdf binary
+*.zip binary
+
+# Audio and video
+*.mp3 binary
+*.wav binary
+*.mp4 binary
+*.webm binary
+
+# Binary 3D assets
+*.glb binary

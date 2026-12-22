@@ -1,0 +1,172 @@
+.wide-links {
+  position: relative;
+}
+.wide-links[style]:has([aria-current])::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% + 0.7em);
+  height: 1px;
+  background: var(--accent);
+  width: var(--length);
+  transform: translateX(var(--start));
+  pointer-events: none;
+}
+.primary-nav .wide-links[style] a[aria-current] {
+  text-decoration: none;
+}
+.primary-nav summary path {
+  transform-origin: 12px 12px;
+}
+.primary-nav details[open] path:first-child {
+  transform: rotate(45deg) translateY(6px);
+}
+.primary-nav details[open] path:nth-child(2) {
+  opacity: 0;
+}
+.primary-nav details[open] path:last-child {
+  transform: rotate(-45deg) translateY(-6px);
+}
+.theme-options {
+  transform-origin: top right;
+}
+.back-top {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: max(0.75rem, calc((100vw - 94rem) / 4 - 1.5rem));
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  color: var(--ink);
+  background:
+    linear-gradient(var(--canvas), var(--canvas)) padding-box,
+    conic-gradient(var(--accent) var(--progress, 0%), var(--rule) 0) border-box;
+  box-shadow: 0 3px 12px #0002;
+}
+.back-top:hover {
+  color: var(--accent);
+}
+html {
+  scroll-padding-bottom: 5rem;
+}
+.sheet:has(.back-top:not([hidden])) .endnote {
+  scroll-margin-bottom: 5rem;
+}
+.folio a[download] span,
+.project-links a span,
+.inquiry-feedback {
+  display: inline-block;
+}
+.inquiry-feedback[data-sending='true']::before {
+  content: '';
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.5em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@keyframes picker-in {
+  from {
+    opacity: 0.94;
+    transform: scale(0.97);
+  }
+}
+@keyframes ease-in-up {
+  from {
+    opacity: 0.95;
+    transform: translateY(var(--offset, 5px));
+  }
+}
+@keyframes sending {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) {
+    & .wide-links::after {
+      transition:
+        transform 250ms var(--ease-paper),
+        width 250ms var(--ease-paper);
+    }
+    & .primary-nav summary path {
+      transition:
+        transform 220ms var(--ease-paper),
+        opacity 150ms;
+    }
+    & .primary-nav details[open] div {
+      --offset: -6px;
+      animation: ease-in-up 200ms var(--ease-paper);
+    }
+    & .theme-options {
+      animation: picker-in 180ms var(--ease-paper);
+    }
+    &
+      :is(
+        .primary-nav a,
+        .preferences button,
+        .monogram span,
+        em,
+        .timeline .employer,
+        .project-links a,
+        .endnote a,
+        .back-top
+      ) {
+      transition:
+        color 250ms var(--ease-paper),
+        border-color 250ms var(--ease-paper),
+        transform 200ms var(--ease-paper);
+    }
+    & .project-preview img {
+      transition: transform 350ms var(--ease-paper);
+    }
+    & .projects article:focus-within .project-preview img {
+      transform: scale(1.02);
+    }
+    & .project-links a span,
+    & .folio a[download] span {
+      transition: transform 200ms var(--ease-paper);
+    }
+    & .project-links a:focus-visible span {
+      transform: translate(3px, -3px);
+    }
+    & .folio a[download]:focus-visible span {
+      transform: translateY(3px);
+    }
+    & .skill-grid,
+    & .inquiry-feedback,
+    & .back-top:not([hidden]) {
+      animation: ease-in-up 220ms var(--ease-paper);
+    }
+    & .inquiry-feedback[data-sending='true']::before {
+      animation: sending 350ms linear infinite;
+    }
+    & main:not(:has(.letter)) {
+      transition: opacity 240ms var(--ease-paper);
+      @starting-style {
+        opacity: 0.95;
+      }
+    }
+    @media (hover: hover) {
+      & .project-preview:hover img {
+        transform: scale(1.02);
+      }
+      & .project-links a:hover span {
+        transform: translate(3px, -3px);
+      }
+      & .folio a[download]:hover span {
+        transform: translateY(3px);
+      }
+      & .back-top:hover {
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
